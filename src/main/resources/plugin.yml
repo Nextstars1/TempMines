@@ -1,0 +1,16 @@
+name: TempMine
+version: '1.0'
+main: com.example.tempmine.TempMinePlugin
+api-version: '1.21'
+
+commands:
+  tempmine:
+    description: Manage temporary mines.
+    usage: /tempmine <give|reload>
+    permission: tempmine.admin
+
+permissions:
+  tempmine.use:
+    default: true
+  tempmine.admin:
+    default: op
