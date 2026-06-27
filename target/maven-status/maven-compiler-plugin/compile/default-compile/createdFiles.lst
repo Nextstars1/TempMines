@@ -1,0 +1,14 @@
+com\example\tempmine\Database.class
+com\example\tempmine\TempMinePlugin.class
+com\example\tempmine\Database$MineRow.class
+com\example\tempmine\Item.class
+com\example\tempmine\Database$1.class
+com\example\tempmine\MinesManager.class
+com\example\tempmine\MinesManager$WeightedMaterial.class
+com\example\tempmine\TempMineCommand.class
+com\example\tempmine\BlockInteractionListener.class
+com\example\tempmine\ItemUse.class
+com\example\tempmine\MinesManager$2.class
+com\example\tempmine\MinesManager$1.class
+com\example\tempmine\OriginalBlock.class
+com\example\tempmine\Mine.class

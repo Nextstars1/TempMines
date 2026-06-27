@@ -1,0 +1,105 @@
+item:
+  material: NETHER_STAR
+  name: '&bToken De Mina Temporaria'
+  lore:
+    - '&8Criar uma mineração privada'
+
+# CUIDADO! Grande numero de blocos pode travar o servidor.
+mine:
+  width: 7
+  height: 5
+  depth: 7
+  target-distance: 8
+  # A mina nasce onde o player esta olhando
+  avoid-player-overlap: true
+  max-forward-shift: 20
+  duration-seconds: 600
+  # Prevenir duas minas de serem criadas uma em cima da outra
+  prevent-overlap: true
+  blocks:
+    - material: STONE
+      chance: 0.55
+    - material: COAL_ORE
+      chance: 0.15
+    - material: IRON_ORE
+      chance: 0.15
+    - material: GOLD_ORE
+      chance: 0.10
+    - material: DIAMOND_ORE
+      chance: 0.05
+
+limits:
+  cooldown-seconds: 1800
+  per-player: 1
+  global: 50
+
+# Contador na action bar do jogador.
+countdown:
+  enabled: true
+  click-start-seconds: 10
+  interval-secs: 20
+  sound-each-update: true
+  tick-sound: BLOCK_NOTE_BLOCK_HAT
+
+# Particulas e sons
+effects:
+  creation-particle: EXPLOSION
+  creation-sound: ENTITY_EVOKER_PREPARE_SUMMON
+  expiration-sound: ENTITY_ENDERMAN_TELEPORT
+  exhausted-sound: ENTITY_PLAYER_LEVELUP
+  denied-sound: BLOCK_NOTE_BLOCK_BASS
+  protected-sound: BLOCK_NOTE_BLOCK_BASS
+  lock-denied-sound: BLOCK_NOTE_BLOCK_BASS
+  give-sound: ENTITY_EXPERIENCE_ORB_PICKUP
+  border-particles-enabled: true
+  border-particle: ELECTRIC_SPARK
+  border-particle-count: 1
+
+# Bloqueia o token de ir pra inventario externo, ser dropado, etc.
+item-lock:
+  enabled: true
+  prevent-containers: true
+  prevent-crafting: true
+  prevent-anvil: true
+  prevent-hopper: true
+  prevent-drop: true
+  prevent-offhand: true
+
+# Todas as mensagens do plugin
+messages:
+  no-permission-use: '&cVocê não pode usar este token de mina.'
+  no-permission-reload: '&cVocê não pode recarregar este plugin.'
+  no-permission-give: '&cVocê não pode dar tokens de mina.'
+  cooldown: '&cAguarde &f{seconds}s &cpara usar outro token.'
+  per-player-limit: '&cVocê já atingiu o limite de minas ativas.'
+  global-limit: '&cO servidor atingiu o limite de minas ativas.'
+  mine-overlap: '&cNão é possível criar uma mina sobre outra mina ativa.'
+  mine-out-of-world: '&cA mina ultrapassaria os limites do mundo.'
+  mine-out-of-border: '&cA mina ultrapassaria a borda do mundo.'
+  mine-target-inside-player: '&cNão foi possivel criar uma mina aqui.'
+  mine-size-invalid: '&cTamanho de mina inválido.'
+  create-error: '&cErro ao criar a mina.'
+  mine-created: '&aMina temporária criada.'
+  mine-expired: '&eSua mina temporária expirou.'
+  mine-exhausted: '&eMina esgotada!'
+  foreign-break: '&cEsta mina pertence a outro jogador.'
+  foreign-place: '&cVocê não pode colocar blocos nesta mina.'
+  foreign-interact: '&cVocê não pode interagir nesta mina.'
+  item-lock-container: '&cEste item não pode ser armazenado.'
+  item-lock-craft: '&cEste item não pode ser usado em receitas.'
+  item-lock-drag: '&cVocê não pode mover este item para aí.'
+  item-lock-drop: '&cVocê não pode dropar este item.'
+  item-lock-offhand: '&cVocê não pode mover este item para a mão secundária.'
+  reload-success: '&aConfiguração recarregada.'
+  give-usage: '&cUso: /{label} give <jogador> [quantidade]'
+  player-not-found: '&cJogador &f{player} &cnão encontrado.'
+  invalid-amount: '&cQuantidade inválida: &f{amount}'
+  amount-min: '&cA quantidade mínima é 1.'
+  amount-max: '&cA quantidade máxima é 64.'
+  inventory-full: '&eInventário de {player} cheio. Restaram {leftover}.'
+  give-sender: '&aVocê deu &f{amount} &atoken(s) para &f{player}&a.'
+  give-target: '&aVocê recebeu &f{amount} &atoken(s) de mina.'
+  help-header: '&bTempMinePlugin &7v{version}'
+  help-give: '&7/{label} give <jogador> [quantidade] &8- &fDar tokens.'
+  help-reload: '&7/{label} reload &8- &fRecarregar configuração.'
+  countdown-actionbar: '&e⛏ Mina temporária: &f{time}'
