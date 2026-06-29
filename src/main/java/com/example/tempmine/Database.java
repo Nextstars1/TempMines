@@ -78,7 +78,7 @@ public class Database {
             }
         }
 
-        return 0;
+        throw new SQLException("Não foi possível obter o ID gerado.");
     }
 
     public void updateMine(Mine mine) throws SQLException {
@@ -120,7 +120,17 @@ public class Database {
                 MineRow row = new MineRow();
 
                 row.id = result.getInt("id");
-                row.owner = UUID.fromString(result.getString("owner"));
+                String ownerString = result.getString("owner");
+
+                 if (ownerString == null) {
+                    continue;
+                }
+                try {
+                    row.owner = UUID.fromString(result.getString("owner"));
+                } catch (IllegalArgumentException e) {
+                        plugin.getLogger().warning("Ignorando mina " + row.id + " Porque UUID do dono parece invalida: " + ownerString);
+                    continue;
+                }
                 row.worldName = result.getString("world");
                 row.minX = result.getInt("min_x");
                 row.minY = result.getInt("min_y");
@@ -153,7 +163,13 @@ public class Database {
     }
 
     private void fillMineStatement(PreparedStatement statement, Mine mine) throws SQLException {
+        if (mine.getOwner() == null) {
+           throw new IllegalArgumentException("Dono da mina não pode ser nulo.");
+        }
         statement.setString(1, mine.getOwner().toString());
+        if (mine.getWorld() == null) {
+           throw new IllegalArgumentException("Mundo da mina não pode ser nulo.");
+        }
         statement.setString(2, mine.getWorld().getName());
         statement.setInt(3, mine.getMinX());
         statement.setInt(4, mine.getMinY());
